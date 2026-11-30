@@ -24,7 +24,7 @@ export default function Butik({products}: {products: readonly CatalogProduct[]})
       </div>
     </section>
     <section id="nabidka" className="butik-wrap butik-catalog" aria-labelledby="catalog-title">
-      <div className="butik-section-head"><div><p className="butik-kicker">Aktuálně v butiku</p><h2 id="catalog-title">Naše nabídka.</h2></div><p>{visibleProducts.length} produkty</p></div>
+      <div className="butik-section-head"><div><p className="butik-kicker">Aktuálně v butiku</p><h2 id="catalog-title">Naše nabídka.</h2></div></div>
       {categories.length > 1 && <div className="butik-categories" aria-label="Kategorie produktů">{["Vše", ...categories].map(label => <button key={label} type="button" aria-pressed={category === label} onClick={() => setCategory(label)}>{label}</button>)}</div>}
       <p role="status">{message} {message&&<button className="cart-link" onClick={()=>setOpen(true)}>Přejít do košíku ({count})</button>}</p><div className="butik-grid">{visibleProducts.map((item) => <article key={item.id} className={`butik-card ${item.id === "komplet-pro-fajnsmekry" ? "premium" : ""}`}>
         <a className="butik-product-photo" href={item.image} target="_blank" rel="noopener noreferrer" aria-label={`Zvětšit obrázek: ${item.name}`}>
