@@ -7,6 +7,7 @@ const links = [
   { href: "/", label: "Domů" },
   { href: "/servis-kol", label: "Servis" },
   { href: "/cenik", label: "Ceník" },
+  { href: "/ccl-butik", label: "CCL Butik" },
   { href: "/stavby-kol", label: "Stavby kol" },
   { href: "/o-mne", label: "O mně" },
   { href: "/ccl-rent", label: "CCL Rent" },
