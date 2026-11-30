@@ -1,3 +1,4 @@
+import {sendConfirmation} from '@/lib/order-confirmation';
 import {getDelivery} from '@/lib/delivery';
 import { customerContact } from '@/lib/customer';
 import { randomUUID, createHash } from 'node:crypto';
@@ -56,8 +57,9 @@ export async function POST(req:Request){
  d.exec('COMMIT');
  }catch(e){try{d.exec('ROLLBACK');}catch{}throw e;}finally{d.close();}
  }
+ const confirmation=saved.source==='butik'?await sendConfirmation(saved):'pending';
  const payable=saved.status==='Čeká na platbu';
  const payload=payable?paymentPayload(saved.total,saved.variableSymbol):null;
- return json({id:saved.id,variableSymbol:saved.variableSymbol,total:saved.total,subtotal:saved.subtotal,delivery:saved.delivery,account:saved.paymentAccount,iban:saved.paymentIban,status:saved.status,productName:saved.productName,quantity:saved.quantity,qr:payload?await QRCode.toDataURL(payload,{errorCorrectionLevel:'M',margin:4,width:400}):null});
+ return json({confirmation,id:saved.id,variableSymbol:saved.variableSymbol,total:saved.total,subtotal:saved.subtotal,delivery:saved.delivery,account:saved.paymentAccount,iban:saved.paymentIban,status:saved.status,productName:saved.productName,quantity:saved.quantity,qr:payload?await QRCode.toDataURL(payload,{errorCorrectionLevel:'M',margin:4,width:400}):null});
  }catch(e){if(e instanceof Error && e.message==='REQUEST_CONFLICT')return json({error:'Tato objednávka již byla odeslána s jinými údaji.'},409);return json({error:'Objednávku se nepodařilo dokončit. Zkus odeslat stejný formulář znovu. Na Vercelu musí být připojena trvalá databáze.'},503);}
 }

@@ -4,7 +4,7 @@ const {mkdtempSync,rmSync,readFileSync}=require('node:fs');
 const {tmpdir}=require('node:os');
 const assert=require('node:assert/strict');
 const key=randomBytes(32).toString('hex'),dir=mkdtempSync(tmpdir()+'/ccl-test-'),base='http://127.0.0.1:3114';
-const child=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','--port','3114'],{env:{...process.env,CCL_ADMIN_KEY:key,CCL_DATA_DIR:dir},stdio:'ignore'});
+const child=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','--port','3114'],{env:{...process.env,CCL_ADMIN_KEY:key,CCL_DATA_DIR:dir,RESEND_API_KEY:'',SUPABASE_SECRET_KEY:''},stdio:'ignore'});
 async function api(body,auth=true,origin=base){return fetch(base+'/api/admin',{method:body?'POST':'GET',headers:{...(auth?{Authorization:'Bearer '+key}:{}),Origin:origin,...(body instanceof FormData?{}:{'Content-Type':'application/json'})},body:body?(body instanceof FormData?body:JSON.stringify(body)):undefined});}
 (async()=>{try{
 for(let i=0;i<50;i++){try{await fetch(base+'/admin');break;}catch{await new Promise(r=>setTimeout(r,100));}}
@@ -24,7 +24,7 @@ const checkoutBody={deliveryMethod:'pdf',contact:{phone:'+420777111222',street:'
 await api({action:'product',product:{...p,kind:'voucher',price:1090}});
 async function checkout(body){return fetch(base+'/api/checkout',{method:'POST',headers:{'Content-Type':'application/json',Origin:base},body:JSON.stringify(body)});}
 assert.equal((await checkout({...checkoutBody,contact:{...checkoutBody.contact,street:''}})).status,400);
-const response=await checkout({...checkoutBody,total:1});assert.equal(response.status,200);const payment=await response.json();assert.equal(payment.total,2180);assert.equal(payment.account,'231128618/0300');assert.match(payment.variableSymbol,/^[0-9]{10}$/);assert.ok(payment.qr.startsWith('data:image/png;base64,'));
+const response=await checkout({...checkoutBody,total:1});assert.equal(response.status,200);const payment=await response.json();assert.equal(payment.confirmation,'pending');assert.equal(payment.total,2180);assert.equal(payment.account,'231128618/0300');assert.match(payment.variableSymbol,/^[0-9]{10}$/);assert.ok(payment.qr.startsWith('data:image/png;base64,'));
 const rearranged=payment.iban.slice(4)+'1235'+payment.iban.slice(2,4);assert.equal(BigInt(rearranged)%97n,1n);assert.equal(payment.iban.slice(4),'03000000000231128618');
 const png=require('pngjs').PNG.sync.read(Buffer.from(payment.qr.split(',')[1],'base64'));const decoded=require('jsqr')(new Uint8ClampedArray(png.data),png.width,png.height);assert.ok(decoded);assert.equal(decoded.data,`SPD*1.0*ACC:${payment.iban}*AM:2180.00*CC:CZK*X-VS:${payment.variableSymbol}*MSG:CCL BUTIK ${payment.variableSymbol}`);
 const repeated=await(await checkout(checkoutBody)).json();assert.equal(repeated.id,payment.id);assert.equal(repeated.variableSymbol,payment.variableSymbol);

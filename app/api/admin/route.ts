@@ -1,3 +1,4 @@
+import {confirmationStatuses,sendConfirmation} from '@/lib/order-confirmation';
 import { createHash, timingSafeEqual, randomUUID } from 'node:crypto';
 import { cloudEnabled, cloudList, cloudRequest, saveCloudProduct } from '@/lib/cloud-store';
 import { db, list } from '@/lib/admin-store';
@@ -11,7 +12,7 @@ function allowed(req:Request){
 }
 export async function GET(req:Request){
  if(!allowed(req))return json({error:'Přístupový klíč není platný.'},401);
- try{return json({products:cloudEnabled()?await cloudList('product'):list('product'),orders:cloudEnabled()?await cloudList('order'):list('order')});}catch{return json({error:'Databáze není dostupná. Na Vercelu je nutné připojit trvalé úložiště.'},503);}
+ try{return json({confirmations:await confirmationStatuses(),products:cloudEnabled()?await cloudList('product'):list('product'),orders:cloudEnabled()?await cloudList('order'):list('order')});}catch{return json({error:'Databáze není dostupná. Na Vercelu je nutné připojit trvalé úložiště.'},503);}
 }
 export async function POST(req:Request){
  if(!allowed(req))return json({error:'Přístupový klíč není platný.'},401);
@@ -30,6 +31,13 @@ export async function POST(req:Request){
  const text=await req.text();if(text.length>50000)return json({error:'Příliš mnoho dat.'},413);
  const b=JSON.parse(text);const d=cloudEnabled()?null:db();
  try{
+ if(b.action==='confirmation'){
+ const orders=cloudEnabled()?await cloudList('order'):list('order');
+ const order=orders.find((o:{id:string})=>o.id===b.id);
+ if(!order||order.source!=='butik'||!order.items||!order.variableSymbol)return json({error:'Objednávka není určena k odeslání potvrzení.'},400);
+ const confirmation=await sendConfirmation(order);
+ return json({confirmation});
+ }
  if(b.action==='product'){
  const p=b.product;
  if(!p||typeof p.name!=='string'||!p.name.trim()||p.name.length>150||!Number.isFinite(p.price)||p.price<0||p.price>10000000||!['voucher','physical'].includes(p.kind)||typeof p.category!=='string'||p.category.length>100||typeof p.description!=='string'||p.description.length>5000||typeof p.image!=='string'||!/^\/(butik\/[^\s]+|api\/butik-images\/[a-f0-9-]+)$/.test(p.image))return json({error:'Zkontroluj název, cenu, kategorii a fotografii.'},400);
