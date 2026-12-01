@@ -15,4 +15,4 @@
 
 .delivery-options{border:0;padding:0;margin:32px 0;max-width:850px}.delivery-options legend{font-size:1.25rem;font-weight:600;margin-bottom:16px}.delivery-option{display:flex;gap:14px;align-items:center;border:1px solid #c5cdbd;padding:16px;margin-bottom:10px;cursor:pointer}.delivery-option:has(input:checked){border-color:#57664e;background:#f3f5ef}.delivery-option input{width:20px;height:20px;flex-shrink:0;accent-color:#57664e}.delivery-option span{flex:1}.delivery-option strong{font-size:1rem;font-weight:500}.delivery-option small{display:block;font-size:.875rem;color:#62695e;margin-top:4px}.delivery-option b{white-space:nowrap;font-size:1rem}
 
-.butik-intro-copy{max-width:620px}.butik-intro .butik-gift-note{margin-top:16px;font-size:1rem;line-height:1.65;max-width:620px}.butik-gift-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.butik-intro-copy{max-width:620px}.butik-intro .butik-gift-note{margin-top:16px;font-size:1rem;line-height:1.65;max-width:620px}
