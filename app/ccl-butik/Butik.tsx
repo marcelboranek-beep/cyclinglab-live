@@ -20,7 +20,7 @@ export default function Butik({products}: {products: readonly CatalogProduct[]})
       <div className="butik-wrap">
         <p className="butik-kicker">Výběr od Custom Cycling Lab</p>
         <h1>CCL <span>Butik.</span></h1>
-        <div className="butik-intro"><p>Obdaruj sebe nebo své blízké.</p><div className="shop-actions"><a className="butik-button light" href="#nabidka">Prohlédnout nabídku</a><button className="butik-button" onClick={()=>setOpen(true)}>Košík ({count})</button></div></div>
+        <div className="butik-intro"><p>Obdaruj sebe nebo své blízké.</p><div className="shop-actions"><button className="butik-button" onClick={()=>setOpen(true)}>Košík ({count})</button></div></div>
       </div>
     </section>
     <section id="nabidka" className="butik-wrap butik-catalog" aria-labelledby="catalog-title">
