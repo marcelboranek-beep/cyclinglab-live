@@ -17,14 +17,14 @@ export type CatalogProduct = {
 // Add products here until a persistent administration is connected.
 export const products: readonly CatalogProduct[] = [
   {
-    id: "zakladni-servis", kind: "voucher", category: "Servisní poukázky", image: "/butik/darkove-baleni.jpg", published: true, name: "Základní servis", headline: "Radost z každé jízdy.", price: 1090,
+    id: "zakladni-servis", kind: "voucher", category: "Servisní poukázky", image: "/butik/zakladni-servis-foto.png", published: true, name: "Základní servis", headline: "Radost z každé jízdy.", price: 1090,
     description: "Kontrola a seřízení pro pravidelně servisovaná kola, která nepotřebují kompletní rozborku.",
     includes: ["Seřízení řazení a brzd", "Dotažení důležitých spojů", "Kontrola opotřebení komponentů", "Kontrola tlaku a stavu plášťů", "Vyčištění a namazání řetězu"],
     short: ["Seřízení řazení a brzd", "Kontrola kola a dotažení spojů", "Vyčištění a namazání řetězu"],
     note: "Pro pravidelně servisovaná kola.",
   },
   {
-    id: "kompletni-servis", kind: "voucher", category: "Servisní poukázky", image: "/butik/darkove-baleni.jpg", published: true, name: "Kompletní servis", headline: "Péče do posledního detailu.", price: 2900,
+    id: "kompletni-servis", kind: "voucher", category: "Servisní poukázky", image: "/butik/kompletni-servis-foto.png", published: true, name: "Kompletní servis", headline: "Péče do posledního detailu.", price: 2900,
     description: "Důkladná péče o celé kolo. Od diagnostiky a rozebrání až po finální seřízení a testovací jízdu.",
     includes: ["Umytí a diagnostika kola, konzultace řešení", "Kompletní rozebrání a vyčištění kola", "Čištění převodového systému ve speciálním roztoku", "Vyčištění středového a hlavového složení", "Namazání uložení sedlovky v rámu", "Výměna brzdové kapaliny", "Kontrola zapletených kol", "Složení a dotažení momentovým klíčem", "Běžné ošetření řetězu a testovací jízda", "Závěrečné vyleštění kola"],
     short: ["Kompletní rozebrání a vyčištění kola", "Péče o složení, brzdy a zapletená kola", "Složení, běžné ošetření řetězu a testovací jízda"],
