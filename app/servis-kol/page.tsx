@@ -1,3 +1,4 @@
+import Link from "next/link";
 import StructuredData from "../components/StructuredData";
 import { businessId, businessSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -20,8 +21,8 @@ export default function ServisKol() {
         className="pt-20 min-h-screen bg-[#f5f4f1] text-black"
       >
         {/* HERO */}
-        <section className="border-b border-black/10 px-8 py-24 md:px-16">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+        <section className="border-b border-black/10 px-8 py-12 md:py-24 md:px-16">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
             <div>
               <p className="uppercase tracking-[0.3em] text-sm text-black/40">
                 Individuální servis kol · Podlešín u Slaného
@@ -42,6 +43,14 @@ export default function ServisKol() {
                 Moje zkušenosti začínají u opravy dětského kola až po kompletní
                 realizace high-endových silničních, gravel a horských kol.
               </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link href="/#servis" className="inline-block bg-black border border-black text-white px-5 py-3 uppercase tracking-wider text-sm hover:bg-transparent hover:text-black transition">
+                  Objednat servis
+                </Link>
+                <a href="/cenik" className="inline-block border border-black px-5 py-3 uppercase tracking-wider text-sm hover:bg-black hover:text-white transition">
+                  Ceník servisu
+                </a>
+              </div>
             </div>
 
             <div>
@@ -51,7 +60,7 @@ export default function ServisKol() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 src="/service-new.jpg"
                 alt="Servis kol"
-                className="w-full h-[700px] object-cover"
+                className="w-full h-[360px] sm:h-[500px] lg:h-[700px] object-cover"
               />
             </div>
           </div>
@@ -193,12 +202,12 @@ export default function ServisKol() {
                   Po předchozí rezervaci je možné vše zvládnout během jednoho
                   dne, abys byl co nejdříve zpět v sedle.
                 </p>
-                <a
+                <Link
                   href="/#servis"
                   className="mt-10 inline-block border border-black px-8 py-4 uppercase tracking-[0.2em] text-sm hover:bg-black hover:text-white transition"
                 >
                   Objednat servis
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -229,12 +238,12 @@ export default function ServisKol() {
               kompletní rozborku.
             </p>
 
-            <a
+            <Link
               href="/#servis"
               className="mt-10 inline-block border border-black px-8 py-4 uppercase tracking-[0.2em] text-sm hover:bg-black hover:text-white transition"
             >
               Objednat servis
-            </a>
+            </Link>
           </div>
         </section>
         {/* EXTRA */}

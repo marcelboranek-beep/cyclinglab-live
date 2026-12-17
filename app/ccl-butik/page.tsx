@@ -9,8 +9,7 @@ export const dynamic = "force-dynamic";
 import "./butik.css";
 
 export const metadata = {
-  ...pageMetadata("/ccl-butik", "CCL Butik | Custom Cycling Lab", "Pečlivě vybrané produkty a služby ze světa Custom Cycling Lab. Objev nabídku CCL Butiku, nyní se servisními poukázkami."),
-  robots: { index: false, follow: false },
+  ...pageMetadata("/ccl-butik", "Dárkové poukazy na servis kol | CCL Butik", "Dárkové poukazy na servis kol v Custom Cycling Lab v Podlešíně. Vyber poukaz na služby dílny u Slaného."),
 };
 export default async function ButikPage() {
   const catalog = cloudEnabled() ? await cloudList("product") : process.env.VERCEL ? products : list("product");

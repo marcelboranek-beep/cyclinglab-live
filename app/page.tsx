@@ -23,18 +23,26 @@ export default function CustomCyclingLab() {
   const services = [
     {
       title: "Individuální servis kol",
+      href: "/servis-kol",
+      linkLabel: "Jak probíhá servis kol",
       text: "Kompletní péče o tvoje kolo s důrazem na detail.",
     },
     {
       title: "Individuální stavby kol",
+      href: "/stavby-kol",
+      linkLabel: "Prohlédnout stavby kol",
       text: "Kolo na míru individuálním požadavkům.",
     },
     {
       title: "Vyzvednutí kola u zákazníka",
+      href: "/vyzvednuti",
+      linkLabel: "Jak funguje svoz kola",
       text: "Nemáš čas? Nevadí, kolo si vyzvednu, kde bude potřeba.",
     },
     {
       title: "Odborná konzultace",
+      href: "/konzultace",
+      linkLabel: "Domluvit konzultaci",
       text: "Pomohu s výběrem, nastavením a seřízením tvého kola.",
     },
   ];
@@ -57,16 +65,27 @@ export default function CustomCyclingLab() {
 
         <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent pointer-events-none"></div>
 
-        <div className="relative z-10 max-w-3xl px-6 sm:px-16 pt-36 pb-16">
+        <div className="relative z-10 max-w-3xl px-6 sm:px-16 pt-28 md:pt-36 pb-12">
           <div className="max-w-2xl">
             <p className="mb-5 text-xs uppercase tracking-[0.18em] text-white/70">
               Servis a stavby kol · Podlešín u Slaného
             </p>
-            <h1 className="text-5xl leading-tight md:text-7xl font-light">
-              Radost z kola začíná
-              <br />v detailech.
+            <h1 className="text-4xl leading-tight sm:text-5xl md:text-7xl font-light">
+              Servis kol v Podlešíně u Slaného
             </h1>
-            <div className="mt-16 grid grid-cols-3 gap-8 max-w-3xl">
+            <p className="mt-5 max-w-xl text-lg text-white/85">
+              Od seřízení po kompletní servis silničních, gravelových i horských kol.
+              Pro zákazníky ze Slaného, Kladna a okolí nabízím i svoz po domluvě.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#servis" className="inline-block bg-white border border-white text-black px-5 py-3 uppercase tracking-wider text-sm hover:bg-transparent hover:text-white transition">
+                Objednat servis
+              </a>
+              <a href="/cenik" className="inline-block border border-white px-5 py-3 uppercase tracking-wider text-sm hover:bg-white hover:text-black transition">
+                Ceník servisu
+              </a>
+            </div>
+            <div className="mt-10 md:mt-16 grid grid-cols-3 gap-4 md:gap-8 max-w-3xl">
               <div>
                 <div className="text-3xl md:text-5xl font-light text-white">
                   <AnimatedCounter target={295} suffix="+" />
@@ -95,18 +114,7 @@ export default function CustomCyclingLab() {
               </div>
             </div>
 
-            <a
-              href="/#servis"
-              className="mt-12 inline-block border border-white px-8 py-4 uppercase tracking-[0.2em] text-sm hover:bg-white hover:text-black transition duration-300"
-            >
-              Objednat servis
-            </a>
-            <a
-              href="/cenik"
-              className="mt-4 ml-0 sm:ml-4 inline-block border border-white px-8 py-4 uppercase tracking-[0.2em] text-sm hover:bg-white hover:text-black transition duration-300"
-            >
-              Ceník servisu
-            </a>
+
           </div>
         </div>
       </section>
@@ -135,18 +143,10 @@ export default function CustomCyclingLab() {
             </div>
 
             <a
-              href={
-                index === 0
-                  ? "/servis-kol"
-                  : index === 1
-                    ? "/stavby-kol"
-                    : index === 2
-                      ? "/vyzvednuti"
-                      : "/konzultace"
-              }
+              href={service.href}
               className="mt-12 inline-block uppercase tracking-[0.2em] text-sm border-b border-black pb-2"
             >
-              Více informací
+              {service.linkLabel}
             </a>
           </div>
         ))}
@@ -251,7 +251,7 @@ export default function CustomCyclingLab() {
           </a>
         </div>
       </section>
-      <section id="servis" className="bg-black text-white py-32 px-8">
+      <section id="servis" className="scroll-mt-24 bg-black text-white py-32 px-8">
         <div className="max-w-4xl mx-auto">
           <div className="mb-10">
             <div className="text-xs uppercase tracking-[0.3em] text-white/50 mb-6">

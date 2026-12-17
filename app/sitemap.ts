@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/konzultace",
     "/ccl-rent",
     "/kontakt",
+    "/ccl-butik",
     "/gdpr",
     "/cookies",
   ].map((path) => ({ url: site.origin + path }));

@@ -7,10 +7,10 @@ const links = [
   { href: "/", label: "Domů" },
   { href: "/servis-kol", label: "Servis" },
   { href: "/cenik", label: "Ceník" },
-  { href: "/ccl-butik", label: "CCL Butik" },
   { href: "/stavby-kol", label: "Stavby kol" },
   { href: "/o-mne", label: "O mně" },
   { href: "/ccl-rent", label: "CCL Rent" },
+  { href: "/ccl-butik", label: "CCL Butik" },
   { href: "/kontakt", label: "Kontakt" },
 ];
 export default function Header() {
@@ -82,7 +82,8 @@ export default function Header() {
               alt="Custom Cycling Lab"
               fill
               sizes="(max-width: 1024px) 256px, 320px"
-              preload
+              loading="eager"
+              fetchPriority="low"
               className="object-contain object-left"
             />
           </Link>
