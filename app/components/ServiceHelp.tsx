@@ -20,11 +20,16 @@ export default function ServiceHelp() {
     setChat([...chat,{...fallback,question:value.trim(),text:"Píšu…",href:""}]);
     requestAnimationFrame(() => { if(log.current) log.current.scrollTop = log.current.scrollHeight; });
     let text = fallback.text;
-    if (fallback.topic !== "risk") {
+    {
       try {
         const res = await fetch("/api/service-chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify([...old,value.trim()]),signal:AbortSignal.timeout(15000)});
         if (!res.ok) throw new Error();
-        text = (await res.json()).text;
+        const result = await res.json();
+        if (result.offTopic) {
+          fallback.href = "";
+          fallback.topic = "";
+        }
+        if (result.offTopic || fallback.topic !== "risk") text = result.text;
       } catch {
         text = "AI teď není dostupná. " + fallback.text;
       }
@@ -38,7 +43,7 @@ export default function ServiceHelp() {
     <dialog ref={dialog} aria-label="Servisní pomocník CCL" className="fixed inset-auto bottom-4 right-4 m-0 max-h-[90dvh] w-[min(390px,calc(100vw-32px))] overflow-auto rounded-2xl bg-white p-5 text-left text-sm text-[#171d1b] shadow-2xl backdrop:bg-black/25">
       <div className="flex items-center justify-between"><strong>CCL · AI pomocník</strong><button className="cursor-pointer p-2 text-xl" aria-label="Zavřít" onClick={() => dialog.current?.close()}>×</button></div>
       <div ref={log} role="log" className="max-h-[55dvh] overflow-y-auto py-3 leading-relaxed">
-        <p>Ahoj! Co tě na kole trápí? Klidně mi popiš, co slyšíš nebo kdy se problém objevuje.</p>
+        <p>Ahoj! Poradím ti s cyklistikou, výběrem vybavení i servisem v CCL. Co tě zajímá?</p>
         {!chat.length && <div className="mt-4 flex flex-wrap gap-2">{["Nevím, jaký servis vybrat", "Kolo mi vrže", "Špatně mi řadí", "Vyzvednete u mě kolo?"].map(q => <button key={q} className="cursor-pointer rounded-full border border-stone-300 px-3 py-2 hover:bg-stone-100" onClick={() => ask(q)}>{q}</button>)}</div>}
         {chat.map(({question,text,href,label},i) => <div key={i}>
           <div className="ml-auto mt-4 w-fit max-w-[88%] break-words rounded-2xl rounded-br-sm bg-[#171d1b] px-4 py-2 text-white">{question}</div>
