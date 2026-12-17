@@ -3,45 +3,33 @@
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 
-const contact = ["Zavolat do CCL", "tel:+420777732309"];
-const prices = ["Zobrazit ceník", "/cenik"];
-const booking = ["Poptat servis", "/#servis"];
-
-function answer(input: string) {
-  const q = input.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
-  if (/nebrzd|prask|havari|nehod|po padu|vule|bezpec|muzu jet|mohu jet|propada/.test(q))
-    return ["Na kole zatím nejezdi. Zavolej do dílny a domluv kontrolu před další jízdou.", ...contact];
-  if (/svoz|vyzved|odvoz|dovez/.test(q))
-    return ["Kolo můžeme po domluvě vyzvednout. Při poptávce uveď obec a kdy se ti předání hodí.", "Vyzvednutí kola", "/vyzvednuti"];
-  if (/kde|adresa|otevir|telefon|kontakt|otevren/.test(q))
-    return ["Dílna je v Podlešíně u Slaného. Před návštěvou se domluv na čísle +420 777 732 309.", "Kontakt a mapa", "/kontakt"];
-  if (/dlouho|trva|termin|objedn|rezerv|kdy|volno/.test(q))
-    return ["Po předchozí rezervaci se dá kompletní servis zvládnout i za jeden den. Napiš typ kola, co potřebuješ a kdy se ti to hodí. Termín potvrdí dílna.", ...booking];
-  if (/poukaz|darek/.test(q)) return ["V CCL Butiku najdeš servisní poukázky v PDF i v tištěné podobě.", "CCL Butik", "/ccl-butik"];
-  if (/fajnsm/.test(q)) return ["Komplet pro fajnšmekry za 5 000 Kč zahrnuje kompletní servis, keramickou ochranu KORREK TFC a ultrazvukové čištění řetězu s horkým voskem.", ...prices];
-  if (/preskak|chrasti|vrz|skripe|pisk|neradi|drhn|klepe/.test(q))
-    return ["Příčinu bez prohlídky spolehlivě neurčím. Popiš dílně, odkud problém vychází a jestli se projevuje při šlapání, brzdění nebo jízdě na volnoběh.", ...contact];
-  if (/vosk|ultrazvuk/.test(q)) return ["Ultrazvukové čištění řetězu a voskování v horké lázni stojí 650 Kč včetně vosku.", "Péče o řetěz", "/pece-o-retez"];
-  if (/zakladni|kompletni|velky servis|maly servis|vybrat servis|servis vybrat|jaky servis|cena servisu|stoji servis|stoji u vas servis|cenik|za servis|^servis\b/.test(q))
-    return ["U pravidelně udržovaného kola obvykle stačí základní servis za 1 090 Kč. Zahrnuje seřízení brzd a řazení, kontrolu opotřebení a péči o řetěz. Kompletní servis za 2 900 Kč přidává rozebrání, důkladné čištění, výměnu brzdové kapaliny a testovací jízdu.", ...prices];
-  return ["Na tohle nemám připravenou odpověď. Zavolej na +420 777 732 309 a probereme tvoje kolo osobně.", ...contact];
-}
+import { respond } from "../../lib/service-chat";
 
 export default function ServiceHelp() {
   const path = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
-  const [reply, setReply] = useState<string[]>([]);
+  const [chat, setChat] = useState<(ReturnType<typeof respond> & {question:string})[]>([]);
+  const log = useRef<HTMLDivElement>(null);
   if (path.startsWith("/admin") || path.startsWith("/ccl-butik")) return null;
   function ask(value: string) {
-    if (value.trim()) setReply([value.trim(), ...answer(value)]);
+    if (!value.trim()) return;
+    setChat(old => [...old, {question:value.trim(), ...respond(value,old.at(-1)?.topic)}]);
+    requestAnimationFrame(() => { if(log.current) log.current.scrollTop = log.current.scrollHeight; });
   }
   return <>
     <button className="fixed bottom-5 right-4 z-[60] rounded-full bg-[#171d1b] px-5 py-3 text-sm font-semibold text-white shadow-lg cursor-pointer" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">Poradit se servisem?</button>
     <dialog ref={dialog} aria-label="Servisní pomocník CCL" className="fixed inset-auto bottom-4 right-4 m-0 max-h-[90dvh] w-[min(390px,calc(100vw-32px))] overflow-auto rounded-2xl bg-white p-5 text-left text-sm text-[#171d1b] shadow-2xl backdrop:bg-black/25">
       <div className="flex items-center justify-between"><strong>CCL · Servisní pomocník</strong><button className="cursor-pointer p-2 text-xl" aria-label="Zavřít" onClick={() => dialog.current?.close()}>×</button></div>
-      <p className="my-3">Ahoj! Odpovídám na časté dotazy. Vyber téma nebo napiš otázku.</p>
-      <div className="flex flex-wrap gap-2">{["Jaký servis vybrat?", "Kolik stojí voskování?", "Jak dlouho servis trvá?", "Vyzvednete kolo?"].map(q => <button key={q} className="cursor-pointer rounded-full border border-stone-300 px-3 py-2 hover:bg-stone-100" onClick={() => ask(q)}>{q}</button>)}</div>
-      <div aria-live="polite">{reply.length > 0 && <div className="mt-4 rounded-xl bg-stone-100 p-4 leading-relaxed"><strong className="break-words">{reply[0]}</strong><p className="my-2">{reply[1]}</p><a className="underline" href={reply[3]} onClick={() => dialog.current?.close()}>{reply[2]} ↗</a></div>}</div>
+      <div ref={log} role="log" className="max-h-[55dvh] overflow-y-auto py-3 leading-relaxed">
+        <p>Ahoj! Co tě na kole trápí? Klidně mi popiš, co slyšíš nebo kdy se problém objevuje.</p>
+        {!chat.length && <div className="mt-4 flex flex-wrap gap-2">{["Nevím, jaký servis vybrat", "Kolo mi vrže", "Špatně mi řadí", "Vyzvednete u mě kolo?"].map(q => <button key={q} className="cursor-pointer rounded-full border border-stone-300 px-3 py-2 hover:bg-stone-100" onClick={() => ask(q)}>{q}</button>)}</div>}
+        {chat.map(({question,text,href,label},i) => <div key={i}>
+          <div className="ml-auto mt-4 w-fit max-w-[88%] break-words rounded-2xl rounded-br-sm bg-[#171d1b] px-4 py-2 text-white">{question}</div>
+          <div className="mt-2 mr-4 rounded-2xl rounded-bl-sm bg-stone-100 p-3">{text}
+            {href && <a className="mt-2 block font-semibold underline" href={href} onClick={() => dialog.current?.close()}>{label} ↗</a>}
+          </div>
+        </div>)}
+      </div>
       <form className="mt-4 flex gap-2" onSubmit={e => {
         e.preventDefault();
         ask(String(new FormData(e.currentTarget).get("question")));
