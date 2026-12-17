@@ -40,8 +40,8 @@ export default function ServiceHelp() {
   }
   return <>
     <button className="fixed bottom-5 right-4 z-[60] rounded-full bg-[#171d1b] px-5 py-3 text-sm font-semibold text-white shadow-lg cursor-pointer" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">Poradit se servisem?</button>
-    <dialog ref={dialog} aria-label="Servisní pomocník CCL" className="fixed inset-auto bottom-4 right-4 m-0 max-h-[90dvh] w-[min(390px,calc(100vw-32px))] overflow-auto rounded-2xl bg-white p-5 text-left text-sm text-[#171d1b] shadow-2xl backdrop:bg-black/25">
-      <div className="flex items-center justify-between"><strong>CCL · AI pomocník</strong><button className="cursor-pointer p-2 text-xl" aria-label="Zavřít" onClick={() => dialog.current?.close()}>×</button></div>
+    <dialog ref={dialog} aria-label="CCL - Servisák Ferda" className="fixed inset-auto bottom-4 right-4 m-0 max-h-[90dvh] w-[min(390px,calc(100vw-32px))] overflow-auto rounded-2xl bg-white p-5 text-left text-sm text-[#171d1b] shadow-2xl backdrop:bg-black/25">
+      <div className="flex items-center justify-between"><strong>CCL - Servisák Ferda</strong><button className="cursor-pointer p-2 text-xl" aria-label="Zavřít" onClick={() => dialog.current?.close()}>×</button></div>
       <div ref={log} role="log" className="max-h-[55dvh] overflow-y-auto py-3 leading-relaxed">
         <p>Ahoj! Poradím ti s cyklistikou, výběrem vybavení i servisem v CCL. Co tě zajímá?</p>
         {!chat.length && <div className="mt-4 flex flex-wrap gap-2">{["Nevím, jaký servis vybrat", "Kolo mi vrže", "Špatně mi řadí", "Vyzvednete u mě kolo?"].map(q => <button key={q} className="cursor-pointer rounded-full border border-stone-300 px-3 py-2 hover:bg-stone-100" onClick={() => ask(q)}>{q}</button>)}</div>}
