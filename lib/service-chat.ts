@@ -17,6 +17,8 @@ export function respond(input: string, previous = "") {
   const call = (text: string, topic = "other") => say(text,topic,"tel:+420777732309","Zavolat do CCL");
   const price = (text: string) => say(text,text,"/cenik","Celý ceník");
   const amount = /kolik|cen[auy]|stoji|vyjde|za co/.test(q);
+  if (/retez/.test(q) && /prask|pretr|roztr|utrh|rozpoj|rupl|rupnul|trhl/.test(q))
+    return call("Na kole s přetrženým řetězem nepokračuj. Pokud se řetěz zamotal do výpletu nebo přehazovačky, neotáčej pedály ani zadním kolem a zajisti odvoz. Rozpojila se rychlospojka, nebo praskl samotný článek?", "broken-chain");
   if (/nebrzd|prask|havari|nehod|po padu|vule|bezpec|muzu jet|mohu jet|propada|selhal|brzd.*(slab|nefung|netah)|unik.*kapalin/.test(q))
     return call("Na kole teď nejezdi. Zavolej do dílny a domluv kontrolu před další jízdou.", "risk");
   if (/svoz|vyzved|odvoz|dovez|pro kolo/.test(q) || (previous === "pickup" && /km|kilometr|kolik|cen/.test(q))) {

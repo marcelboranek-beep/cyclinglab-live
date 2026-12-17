@@ -29,7 +29,11 @@ export default function ServiceHelp() {
           fallback.href = "";
           fallback.topic = "";
         }
-        if (result.offTopic || fallback.topic !== "risk") text = result.text;
+        if (!result.offTopic && fallback.topic === "broken-chain") {
+          if (!result.offTopic && result.text) {
+            text = "Na kole s přetrženým řetězem nepokračuj. " + result.text;
+          }
+        } else if (result.offTopic || fallback.topic !== "risk") text = result.text;
       } catch {
         text = "AI teď není dostupná. " + fallback.text;
       }
