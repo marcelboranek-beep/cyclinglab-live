@@ -57,9 +57,9 @@ export default function ServisKol() {
               <Image
                 width={3616}
                 height={4024}
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1023px) calc(100vw - 128px), (max-width: 1408px) calc(50vw - 104px), 600px"
                 src="/service-new.jpg"
-                alt="Servis kol"
+                alt="Servis kol v dílně Custom Cycling Lab"
                 className="w-full h-[360px] sm:h-[500px] lg:h-[700px] object-cover"
               />
             </div>
