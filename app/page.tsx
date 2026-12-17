@@ -95,11 +95,6 @@ export default function CustomCyclingLab() {
               </div>
             </div>
 
-            <p className="mt-6 text-white/80 max-w-xl leading-relaxed">
-              Servis kol v Podlešíně u Slaného, také pro jezdce z Kladna a
-              okolí. Ultrazvukové čištění řetězů a horké voskování Dynamic.
-              Vyzvednutí kola po domluvě.
-            </p>
             <a
               href="/#servis"
               className="mt-12 inline-block border border-white px-8 py-4 uppercase tracking-[0.2em] text-sm hover:bg-white hover:text-black transition duration-300"

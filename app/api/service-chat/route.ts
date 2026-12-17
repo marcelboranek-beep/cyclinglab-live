@@ -5,7 +5,8 @@ const counts = new Map<string, number>();
 export async function POST(req: Request) {
   const fail = (status:number) => Response.json({}, {status});
   if (req.headers.get("origin") !== new URL(req.url).origin || !req.headers.get("content-type")?.startsWith("application/json")) return fail(403);
-  const token = process.env.VERCEL_OIDC_TOKEN;
+  const context = (globalThis as typeof globalThis & { [key: symbol]: {get?: () => {headers?: Record<string,string>}} })[Symbol.for("@vercel/request-context")];
+  const token = context?.get?.()?.headers?.["x-vercel-oidc-token"] ?? process.env.VERCEL_OIDC_TOKEN;
   if (!token) return fail(503);
   const now = Math.floor(Date.now()/60000);
   if (now !== minute) {counts.clear(); minute = now;}
