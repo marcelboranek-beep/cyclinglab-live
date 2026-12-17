@@ -56,7 +56,7 @@ export default function ServiceHelp() {
           </div>
         </div>)}
       </div>
-      <p className="text-xs opacity-75">Zprávy zpracovává AI přes Vercel a OpenAI. Nepiš osobní údaje. Odpovědi mohou být nepřesné.</p>
+      <p className="text-xs opacity-75">Nepiš osobní údaje.</p>
       <form className="mt-4 flex gap-2" onSubmit={e => {
         e.preventDefault();
         ask(String(new FormData(e.currentTarget).get("question")));
